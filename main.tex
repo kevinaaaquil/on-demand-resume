@@ -1,0 +1,235 @@
+\documentclass{article}
+\setlength{\footskip}{3.6pt}
+\usepackage{tikz}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{}
+\usepackage{verbatim}
+% \usepackage{pdfrender,xcolor}
+\usepackage{enumitem}
+\usepackage{ulem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% Bold font
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\input{glyphtounicode}
+
+
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.75in} % Adjusted top margin
+\addtolength{\textheight}{1.5in}  % Adjusted text height
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+
+\definecolor{arsenic}{rgb}{0.23, 0.27, 0.29}
+\definecolor{britishracinggreen}{rgb}{0.0, 0.26, 0.15}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=britishracinggreen,
+    pdftitle={Eshan Singh},
+}
+
+
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\ExternalLink}{%
+    \tikz[x=1.2ex, y=1.2ex, baseline=-0.05ex]{%
+        \begin{scope}[x=1ex, y=1ex]
+            \clip (-0.1,-0.1)
+                --++ (-0, 1.2)
+                --++ (0.6, 0)
+                --++ (0, -0.6)
+                --++ (0.6, 0)
+                --++ (0, -1);
+            \path[draw,
+                line width = 0.5,
+                rounded corners=0.5]
+                (0,0) rectangle (1,1);
+        \end{scope}
+        \path[draw, line width = 0.5] (0.5, 0.5)
+            -- (1, 1);
+        \path[draw, line width = 0.5] (0.6, 1)
+            -- (1, 1) -- (1, 0.6);
+    }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+
+% Bold font
+\newsavebox\CBox
+\def\textBF#1{\sbox\CBox{#1}\resizebox{\wd\CBox}{\ht\CBox}{\textbf{#1}}}
+\parindent=0pt
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+
+%----------HEADING----------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\huge Eshan Singh} \\ \\
+  Website: \href{https://eshansingh.net/}{eshansingh.net} $|$ \hspace{0.05mm} GitHub: \href{https://github.com/kevinaaaquil}{kevinaaaquil} & Mobile : \href{tel:+91-7903893191}{\small{+91-7903893191}} \\
+  LinkedIn: \href{https://linkedin.com/in/-eshansingh}{linkedin.com/in/-eshansingh} & Email : \href{mailto:eshansingh2409@gmail.com}{eshansingh2409@gmail.com}
+\end{tabular*}
+
+
+
+%-----------EDUCATION marketing-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {SRM Institute of Science and Technology}{Chennai, India}
+      {Bachelors in Computer Science and Engineering : 9.1 CGPA }{Sep 2020 -- June 2024}
+    \resumeSubHeadingListEnd
+
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+      {Software Development Engineer (Full Time)}{Gurugram, India}
+      {\textbf{Farmako Healthcare Private Limited} $|$ \href{https://farmako.in}{\underline{farmako.in}}}{\textbf{Sept 2022 -- Present}}
+      \resumeItemListStart
+        \resumeItem{Backend Lead for \textbf{ABDM (Ayushman Bharat Digital Mission)} integration, utilizing \textbf{Golang} to achieve \textbf{NHA (National Health Authority) certification} and contribute to a key national healthcare initiative.}
+        \resumeItem{Architected and delivered a comprehensive internal management system in \textbf{Golang}, managing critical business processes (procurement, sales, inventory, audit, compliance) and ensuring adherence to medicine management regulations.}
+        \resumeItem{Developed a robust \textbf{Internal Access Management (IAM)} system with \textbf{ORY Keto}, securing access control for the internal management portal and safeguarding sensitive data.}
+        \resumeItem{Developed the backend for a driver-side mobile application using \textbf{TypeScript}, enabling efficient order assignments and real-time location tracking, enhancing logistical operations.}
+        \resumeItem{Drove a \textbf{78\% performance increase} in search query response times by deploying and configuring a self-hosted \textbf{Typesense} service, reducing average response times from \textbf{700ms to 150ms}.}
+        \resumeItem{Enabled the adoption of self-hosted \textbf{ClickHouse} and \textbf{PeerDB} for data warehousing and analytics from our multiple \textbf{Postgres} databases, delivering a scalable and cost-effective solution compared to cloud-based alternatives like BigQuery.}
+
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {Software Development Engineer}{Gurugram, India}
+      {\textbf{Mintair XYZ} $|$ \href{https://mintair.xyz}{\underline{mintair.xyz}} $|$ Founding Engineer}{\textbf{Jan 2024 -- Present}}
+      \resumeItemListStart
+        \resumeItem{Lead the development of an \textbf{automated internal management system}, enhancing operational efficiency for large-scale machine infrastructure and \textbf{streamlining workflows}.}
+        \resumeItem{Achieved a significant \textbf{15\% improvement} in system reliability by increasing the average uptime of critical nodes from \textbf{80\% to 95\%} through proactive monitoring and strategic maintenance.}
+        \resumeItem{Engineered a \textbf{Discord-integrated ticket management tool}, enabling the support team to efficiently resolve common issues and \textbf{optimize response times} for critical support requests.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Development Engineer Intern}{Remote}
+      {\textbf{Heiphen}}{\textbf{Aug 2021 -- July 2022}}
+      \resumeItemListStart
+        \resumeItem{Developed \textbf{RESTful APIs} using \textbf{Node.js and Express} for a client-facing admin panel, streamlining data management workflows and enhancing user interface interactions.}
+        \resumeItem{Enhanced the in-house mailer and notification systems resulting in improved system reliability by reducing message failures and increased delivery rates for critical transactional and marketing communications.}
+        \resumeItem{Engineered a high-throughput document generation and distribution system using \textbf{TypeScript}, leveraging templating engines and queue-based processing to enable rapid creation and dissemination of personalized documents via email for large-scale operations and communication efficiency.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+% For Normal emphasis
+\normalem
+
+%-----------PROJECTS marketing-----------
+\section{Projects}
+\resumeSubHeadingListStart
+    \resumeProjectHeading
+    {\textbf{ZEUS} $|$ \emph{Golang, MongoDB, Redis, Nginx} $|$ \href{https://github.com/srm-kzilla/zeus-backend}{GitHub}}{\textit{\small{December 2021}}}
+    \resumeItemListStart
+        \resumeItem{Project Lead for a scalable admin events portal built with \textbf{Golang} and \textbf{MongoDB} that manages all event-related functions, from information display and timelines to registrations, RSVP, product distribution, promotions, and feedback.}
+        \resumeItem{Implemented a RESTful API using \textbf{Golang} and \textbf{Gin framework} for efficient data exchange between frontend and backend, and utilized \textbf{Redis} for caching frequently accessed event data to reduce database load and improve response times.}
+        \resumeItem{Designed the system architecture to handle high traffic during peak event registration periods, employing \textbf{Nginx} as a reverse proxy and load balancer to ensure application availability and optimal performance.}
+        \resumeItem{Collaborated closely with the frontend team to deliver a user-friendly interface and seamless user experience for event administrators.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%
+%-----------PROGRAMMING SKILLS marketing-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Domain Knowledge:} Backend Development, DevOps, CI/CD, API Design \& Development, System Design, Database Management (SQL, NoSQL), Cloud Computing (AWS), Containerization (Docker, Kubernetes), Infrastructure as Code (IaC), Monitoring \& Logging, Performance Optimization,  Authentication and Authorization.
+    \item \textbf{Languages:} Golang, TypeScript, Python, C++, Bash Scripting.
+\end{itemize}
+
+
+% ------------Volunteering------
+\section{Volunteering}
+\resumeSubHeadingListStart
+\resumeSubheading
+{\href{https://www.srmkzilla.net/}{SRMKZILLA}}{Chennai, India}
+{Associate Technical Lead}{}
+\resumeItemListStart
+\resumeItem
+{Conducted career exploration sessions in Computer Science, emphasizing Web Development's future potential.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+
+
+%-------------------------------------------
+\end{document}

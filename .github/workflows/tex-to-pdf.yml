@@ -1,0 +1,117 @@
+name: Generate PDF from TeX
+
+on:
+  push:
+    branches:
+      - feed
+    paths:
+      - '**.tex'
+
+jobs:
+  generate-pdf:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Install Tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          chmod +x ./tectonic
+          echo "$(pwd)" >> $GITHUB_PATH
+      
+      - name: Find changed .tex files
+        id: find-tex
+        run: |
+          # Get list of .tex files that were actually changed in this commit
+          # This only includes files that were added or modified in the specific commit
+          TEX_FILES=$(git diff-tree --no-commit-id --name-only --diff-filter=AM -r ${{ github.sha }} | grep '\.tex$' || true)
+          
+          if [ -z "$TEX_FILES" ]; then
+            echo "No .tex files were changed in this commit"
+            exit 0
+          fi
+          
+          echo "Found .tex files changed in this commit:"
+          echo "$TEX_FILES"
+          
+          echo "files<<EOF" >> $GITHUB_OUTPUT
+          echo "$TEX_FILES" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+      
+      - name: Generate PDFs
+        id: generate
+        if: steps.find-tex.outputs.files != ''
+        run: |
+          PDF_FILES=""
+          
+          for tex_file in ${{ steps.find-tex.outputs.files }}; do
+            if [ -f "$tex_file" ]; then
+              echo "Processing $tex_file..."
+              pdf_name=$(basename "$tex_file" .tex).pdf
+              ./tectonic "$tex_file" --outdir .
+              if [ -f "$pdf_name" ]; then
+                PDF_FILES="$PDF_FILES $pdf_name"
+                echo "Generated: $pdf_name"
+              else
+                echo "Warning: PDF not generated for $tex_file"
+              fi
+            fi
+          done
+          
+          if [ -n "$PDF_FILES" ]; then
+            echo "pdfs<<EOF" >> $GITHUB_OUTPUT
+            echo "$PDF_FILES" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
+            # Save PDFs to a temporary location before branch switch
+            mkdir -p /tmp/generated_pdfs
+            for pdf_file in $PDF_FILES; do
+              if [ -f "$pdf_file" ]; then
+                cp "$pdf_file" "/tmp/generated_pdfs/$pdf_file"
+              fi
+            done
+          fi
+      
+      - name: Checkout generated branch
+        if: steps.generate.outputs.pdfs != ''
+        run: |
+          git fetch origin generated || true
+          if git show-ref --verify --quiet refs/remotes/origin/generated; then
+            git checkout generated
+            git pull origin generated || true
+          else
+            git checkout -b generated
+          fi
+      
+      - name: Copy PDFs to generated branch
+        if: steps.generate.outputs.pdfs != ''
+        run: |
+          for pdf_file in ${{ steps.generate.outputs.pdfs }}; do
+            if [ -f "/tmp/generated_pdfs/$pdf_file" ]; then
+              cp "/tmp/generated_pdfs/$pdf_file" "$pdf_file"
+            fi
+          done
+      
+      - name: Commit PDFs to generated branch
+        if: steps.generate.outputs.pdfs != ''
+        run: |
+          for pdf_file in ${{ steps.generate.outputs.pdfs }}; do
+            if [ -f "$pdf_file" ]; then
+              git add "$pdf_file"
+            fi
+          done
+          
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Auto-generate PDFs from TeX files [skip ci]"
+            git push origin generated
+          else
+            echo "No PDFs to commit"
+          fi
+
